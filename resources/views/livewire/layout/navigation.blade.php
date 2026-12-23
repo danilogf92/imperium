@@ -74,6 +74,11 @@ new class extends Component {
                     <x-nav-link :href="route('tools')" :active="request()->routeIs('tools')" wire:navigate>
                         {{ __('tools.navigation') }}
                     </x-nav-link>
+                    @if (auth()->user()->is_active && auth()->user()->can_access_admin)
+                        <x-nav-link :href="route('capex.config')" :active="request()->routeIs('capex.config')" wire:navigate>
+                            {{ __('Config') }}
+                        </x-nav-link>
+                    @endif
 
                 </div>
             </div>
@@ -174,6 +179,11 @@ new class extends Component {
             <x-responsive-nav-link :href="route('tools')" :active="request()->routeIs('tools')" wire:navigate>
                 {{ __('tools.navigation') }}
             </x-responsive-nav-link>
+            @if (auth()->user()->is_active && auth()->user()->can_access_admin)
+                <x-responsive-nav-link :href="route('capex.config')" :active="request()->routeIs('capex.config')" wire:navigate>
+                    {{ __('Config') }}
+                </x-responsive-nav-link>
+            @endif
 
         </div>
 

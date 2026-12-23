@@ -161,6 +161,7 @@ class Filters extends Component
     }
 
     #[On('project-deleted')]
+    #[On('excel-import-deleted')]
     public function refreshDeletedFilters(): void
     {
         $this->loadYears();

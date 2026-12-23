@@ -46,6 +46,7 @@ class ProjectOwnerSapOrderTest extends TestCase
         $projectId = (int) \App\Models\Project::where('name', 'Owner fields project')->value('id');
 
         $this->assertDatabaseHas('projects', [
+            'imported_from_excel' => false,
             'name' => 'Owner fields project',
             'sap_order' => 'SAP-450001',
             'pda_code' => 'CIESA-26-999',
@@ -57,6 +58,7 @@ class ProjectOwnerSapOrderTest extends TestCase
         Livewire::actingAs($user)->test(Table::class, ['active' => true])
             ->set('visibleColumns', ['name', 'owner', 'sap_order', 'actions'])
             ->assertSee('Danilo Perez')
-            ->assertSee('SAP-450001');
+            ->assertSee('SAP-450001')
+            ->assertDontSee(__('Imported from Excel'));
     }
 }

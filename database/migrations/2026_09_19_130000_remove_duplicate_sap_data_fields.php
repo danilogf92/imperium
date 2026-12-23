@@ -34,20 +34,21 @@ return new class extends Migration
         });
 
         Schema::table('data', function (Blueprint $table) {
+            // InnoDB needs a covering index for the project foreign key throughout.
+            $table->index(['project_id', 'sap_order']);
             $table->dropIndex(['project_id', 'sap_imported', 'order_year']);
             $table->dropColumn(['order_text', 'denomination', 'sap_imported']);
-            $table->index(['project_id', 'sap_order']);
         });
     }
 
     public function down(): void
     {
         Schema::table('data', function (Blueprint $table) {
-            $table->dropIndex(['project_id', 'sap_order']);
             $table->text('order_text')->nullable();
             $table->text('denomination')->nullable();
             $table->boolean('sap_imported')->default(false);
             $table->index(['project_id', 'sap_imported', 'order_year']);
+            $table->dropIndex(['project_id', 'sap_order']);
         });
     }
 };

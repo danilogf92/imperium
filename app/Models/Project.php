@@ -19,6 +19,8 @@ class Project extends Model
     use Auditable, HasFactory;
 
     protected $fillable = [
+        'imported_from_excel',
+        'excel_import_id',
         'company_id',
         'order',
         'created_by',
@@ -47,6 +49,7 @@ class Project extends Model
     ];
 
     protected $casts = [
+        'imported_from_excel' => 'boolean',
         'rate' => 'decimal:2',
         'state' => ProjectStateEnum::class,
         'investments' => InvestmentEnum::class,

@@ -73,7 +73,7 @@ class ProjectForm extends Form
     /**
      * @throws ValidationException
      */
-    public function store(User $user): Project
+    public function store(User $user, ?string $excelImportId = null): Project
     {
         $company = $this->findCompanyForPermission(
             $user,
@@ -92,6 +92,8 @@ class ProjectForm extends Form
         unset($validated['owner_ids']);
 
         $project = Project::create([
+            'imported_from_excel' => $excelImportId !== null,
+            'excel_import_id' => $excelImportId,
             ...$validated,
             'created_by' => $user->getKey(),
             'responsible_id' => null,
@@ -272,7 +274,7 @@ class ProjectForm extends Form
              * La validación base de order ya viene
              * de ProjectCreateValidation / ProjectUpdateValidation.
              *
-             * Aquí solamente agregamos la unicidad por empresa.
+             * El orden es único por empresa y año.
              */
             $rules['order'][] = $this->orderUniqueRule(
                 $company,
@@ -346,13 +348,15 @@ class ProjectForm extends Form
         Company $company,
         ?Project $project = null
     ) {
+        $year = (int) substr((string) $this->forecast_start_date, 0, 4);
+        if (! $year || $this->isPostponed()) {
+            $year = preg_match('/^[^-]+-(\d{2})-/', $this->pda_code, $matches)
+                ? 2000 + (int) $matches[1] : 0;
+        }
+
         $rule = Rule::unique('projects', 'order')
-            ->where(
-                fn ($query) => $query->where(
-                    'company_id',
-                    $company->getKey()
-                )
-            );
+            ->where('company_id', $company->getKey())
+            ->where('project_order_year', $year);
 
         if ($project) {
             $rule->ignore($project->getKey());

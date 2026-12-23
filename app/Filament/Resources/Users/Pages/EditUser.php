@@ -6,10 +6,26 @@ use App\Filament\Resources\Users\UserResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Validation\ValidationException;
+use App\Services\User\UserOrganizationService;
+use Illuminate\Database\Eloquent\Model;
 
 class EditUser extends EditRecord
 {
     protected static string $resource = UserResource::class;
+
+    protected ?bool $hasDatabaseTransactions = true;
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['company_ids'] = $this->record->companies()->pluck('companies.id')->all();
+
+        return $data;
+    }
+
+    protected function handleRecordUpdate(Model $record, array $data): Model
+    {
+        return app(UserOrganizationService::class)->save($record, $data);
+    }
 
     protected function mutateFormDataBeforeSave(array $data): array
     {

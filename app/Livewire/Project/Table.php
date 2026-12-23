@@ -64,6 +64,7 @@ class Table extends Component
     }
 
     #[On('project-created')]
+    #[On('excel-import-deleted')]
     public function refreshProjects(): void
     {
         $this->resetPage();
@@ -79,6 +80,7 @@ class Table extends Component
     public function refreshDeletedProject(): void
     {
         $this->resetPage();
+        $this->dispatch('project-delete-success');
     }
 
     public function render(ProjectTableQueryService $projects): View

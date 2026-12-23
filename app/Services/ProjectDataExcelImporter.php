@@ -116,6 +116,10 @@ class ProjectDataExcelImporter
             'global price $',
             'budgeted',
             'budgeted $',
+            'global price €',
+            'global price euros',
+            'budgeted €',
+            'budgeted euros',
         ],
     ];
 
@@ -282,7 +286,7 @@ class ProjectDataExcelImporter
                 ? ((int) ($record['order_year'] ?: $project->forecast_start_date?->format('Y') ?: now()->year))
                 : null;
 
-            $this->calculateCurrencyValues($record, $rate);
+            \App\Services\Project\CapexConversion::completeImport($record, $rate);
 
             $records[] = $record;
 
@@ -351,84 +355,6 @@ class ProjectDataExcelImporter
             'real_value_euros' => 0,
             'booked_euros' => 0,
         ];
-    }
-
-    /**
-     * Calcula los valores faltantes entre dólares y euros.
-     */
-    private function calculateCurrencyValues(array &$record, float $rate): void
-    {
-        if (
-            $record['global_price_euros'] == 0
-            && $record['global_price'] != 0
-        ) {
-            $record['global_price_euros'] = round(
-                $record['global_price'] / $rate,
-                2
-            );
-        } elseif (
-            $record['global_price'] == 0
-            && $record['global_price_euros'] != 0
-        ) {
-            $record['global_price'] = round(
-                $record['global_price_euros'] * $rate,
-                2
-            );
-        }
-
-        if (
-            $record['real_value_euros'] == 0
-            && $record['real_value'] != 0
-        ) {
-            $record['real_value_euros'] = round(
-                $record['real_value'] / $rate,
-                2
-            );
-        } elseif (
-            $record['real_value'] == 0
-            && $record['real_value_euros'] != 0
-        ) {
-            $record['real_value'] = round(
-                $record['real_value_euros'] * $rate,
-                2
-            );
-        }
-
-        if (
-            $record['booked_euros'] == 0
-            && $record['booked'] != 0
-        ) {
-            $record['booked_euros'] = round(
-                $record['booked'] / $rate,
-                2
-            );
-        } elseif (
-            $record['booked'] == 0
-            && $record['booked_euros'] != 0
-        ) {
-            $record['booked'] = round(
-                $record['booked_euros'] * $rate,
-                2
-            );
-        }
-
-        if (
-            $record['executed_euros'] == 0
-            && $record['executed_dollars'] != 0
-        ) {
-            $record['executed_euros'] = round(
-                $record['executed_dollars'] / $rate,
-                2
-            );
-        } elseif (
-            $record['executed_dollars'] == 0
-            && $record['executed_euros'] != 0
-        ) {
-            $record['executed_dollars'] = round(
-                $record['executed_euros'] * $rate,
-                2
-            );
-        }
     }
 
     /**

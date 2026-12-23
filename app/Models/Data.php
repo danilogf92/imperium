@@ -11,6 +11,7 @@ class Data extends Model
     use Auditable, HasFactory;
 
     protected $fillable = [
+        'currency_sources',
         'sap_order',
         'accounting_date',
         'document_date',
@@ -43,6 +44,7 @@ class Data extends Model
     ];
 
     protected $casts = [
+        'currency_sources' => 'array',
         'qty' => 'decimal:2',
         'unit_price' => 'decimal:2',
         'global_price' => 'decimal:2',

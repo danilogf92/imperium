@@ -20,6 +20,18 @@
 
             {{-- Nombre --}}
             <td class="whitespace-nowrap px-2 py-2 font-bold text-gray-900">
+                @if ($project->imported_from_excel)
+                    <div class="mb-1">
+                        <span class="inline-flex rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-900">
+                            {{ __('Imported from Excel') }}
+                        </span>
+                        @if ($project->excel_import_id)
+                            <div class="mt-1 text-xs font-medium" title="{{ $project->excel_import_id }}">
+                                {{ __('Batch') }} #{{ substr($project->excel_import_id, -8) }}
+                            </div>
+                        @endif
+                    </div>
+                @endif
                 @if ($project->data_uploaded)
                     <a href="{{ route('projects.data', ['project' => $project->slug]) }}"
                         class="text-red-500 hover:text-red-600 hover:underline">
@@ -342,7 +354,7 @@
             {{-- Acciones --}}
             <td class="whitespace-nowrap px-2 py-2">
 
-                <div class="flex items-center justify-center gap-1">
+                <div class="flex flex-wrap items-center justify-center gap-1">
 
                     @if (in_array((int) $project->company_id, $updateCompanyIds, true))
                         <button

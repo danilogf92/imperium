@@ -14,6 +14,8 @@
                     <livewire:project.actions />
                 </div>
 
+                <livewire:project.excel-imports />
+
                 {{-- Filtros --}}
                 <div>
                     <livewire:project.filters />

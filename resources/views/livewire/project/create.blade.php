@@ -33,6 +33,11 @@
         @endif
     @endif
 
+    @if (!$editing && $importedCount)
+        <p class="mt-2 text-sm font-semibold text-green-700" role="status">{{ __('Imported projects: :count', ['count' => $importedCount]) }}</p>
+    @endif
+
+    <div x-data="{ activeSection: @js($initialSection) }" @open-modal.window="if (String($event.detail) === @js($formModalName)) activeSection = 'details'">
     <x-dialog-modal :name="$formModalName" maxWidth="90vw" :close-method="$closeMethod">
         <x-slot name="title">
             <div>
@@ -49,8 +54,8 @@
         </x-slot>
 
         <x-slot name="content">
-            <div class="min-w-0" x-data="{ activeSection: @js($initialSection) }">
-                <nav class="app-form-tabs mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:mb-5 sm:gap-2 sm:p-1.5"
+            <div class="min-w-0">
+                <nav class="app-form-tabs mb-3 grid {{ $editing ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4' }} gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:mb-5 sm:gap-2 sm:p-1.5"
                     aria-label="{{ __('Project form sections') }}">
                     <button type="button" x-on:click="activeSection = 'details'"
                         x-bind:class="activeSection === 'details' ? 'bg-blue-600 text-white shadow-sm' :
@@ -78,7 +83,17 @@
                             <span class="h-2 w-2 rounded-full bg-red-500" aria-label="{{ __('Documents contain errors') }}"></span>
                         @endif
                     </button>
+                    @if (!$editing)
+                        <button type="button" x-on:click="activeSection = 'upload'"
+                            :class="activeSection === 'upload' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'"
+                            class="min-h-10 rounded-lg px-3 py-2 text-sm font-semibold">
+                            {{ __('Upload projects') }}
+                        </button>
+                    @endif
                 </nav>
+                @if (!$editing)
+                    @include('livewire.project.partials.capex-upload')
+                @endif
 
                 @include('livewire.project.partials.form-details')
                 @include('livewire.project.partials.form-dates')
@@ -97,7 +112,7 @@
                     {{ __('Cancel') }}
                 </x-secondary-button>
 
-                <x-button wire:click="{{ $saveMethod }}" data-no-global-loading wire:loading.attr="disabled"
+                <x-button x-show="activeSection !== 'upload'" wire:click="{{ $saveMethod }}" data-no-global-loading wire:loading.attr="disabled"
                     wire:target="{{ $saveMethod }}"
                     style="background-color: #2563eb; border-color: #1d4ed8; color: #ffffff;"
                     onmouseenter="this.style.backgroundColor='#1d4ed8'"
@@ -113,4 +128,5 @@
             </div>
         </x-slot>
     </x-dialog-modal>
+    </div>
 </div>

@@ -124,7 +124,9 @@ class SapDataImportTest extends TestCase
             ->call('confirmSapMapping')->assertHasNoErrors()
             ->assertSet('matchedProjects.0.id', $project->id)
             ->set('selectedProjects', [$project->id])->call('importSap')->assertHasNoErrors();
-        $this->assertSame($mapping, $user->preferences()->where('key', 'tools.sap-import.mapping.v2')->sole()->value);
+        // MySQL normalizes JSON object keys independently of insertion order.
+        $saved = $user->preferences()->where('key', 'tools.sap-import.mapping.v2')->sole()->value;
+        $this->assertSame(collect($mapping)->sortKeys()->all(), collect($saved)->sortKeys()->all());
         $this->assertSame('1234.50', Data::where('project_id', $project->id)->where('order_year', 2026)->sole()->real_value);
         $this->assertSame('Pedido A', Data::where('project_id', $project->id)->where('order_year', 2026)->sole()->description);
         $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('data', 'order_text'));
@@ -357,7 +359,7 @@ class SapDataImportTest extends TestCase
     {
         [$user, $project] = $this->setupProject();
         $token = $this->workbook($user);
-        foreach (['en' => 'Import Excel into Data', 'es' => 'Importar Excel a Data', 'it' => 'Importa Excel in Data'] as $locale => $title) {
+        foreach (['en' => 'Import Excel into Data', 'es' => 'Importar Excel a Datos', 'it' => 'Importa Excel in Dati'] as $locale => $title) {
             $user->preferences()->updateOrCreate(['key' => 'locale'], ['value' => ['locale' => $locale]]);
             $this->actingAs($user)->get('/tools')->assertOk()->assertSee($title);
             $component = Livewire::actingAs($user)->test(ExcelFilter::class)

@@ -43,6 +43,9 @@ class User extends Authenticatable implements FilamentUser, \Illuminate\Contract
         'is_active',
         'can_access_admin',
         'area_id',
+        'country_id',
+        'primary_company_id',
+        'job_title_id',
     ];
 
     /**
@@ -134,12 +137,27 @@ class User extends Authenticatable implements FilamentUser, \Illuminate\Contract
      */
     public function companies()
     {
-        return $this->belongsToMany(Company::class);
+        return $this->belongsToMany(Company::class)->withTimestamps();
     }
 
     /**
      * Área asignada al usuario.
      */
+    public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Country::class);
+    }
+
+    public function primaryCompany(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'primary_company_id');
+    }
+
+    public function jobTitle(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(JobTitle::class);
+    }
+
     public function area()
     {
         return $this->belongsTo(Area::class);

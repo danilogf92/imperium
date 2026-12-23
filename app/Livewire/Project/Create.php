@@ -21,6 +21,7 @@ use App\Models\Owner;
 
 class Create extends Component
 {
+    use Concerns\ImportsCapexProjects;
     use ManagesProjectIdeaUpload;
     use ManagesProjectHandoverCertificate;
     use ManagesProjectOwners;
@@ -61,15 +62,19 @@ class Create extends Component
         );
 
         $this->resetValidation();
+        $this->reset('importedCount');
+        $plants = $this->ownerCompanyIds();
+        $this->capexCompany = count($plants) === 1 ? $plants[0] : null;
         $this->dispatch('open-modal', 'create-project');
     }
 
     public function closeCreateModal(): void
     {
+        $this->reset('capexYear', 'capexRate', 'capexCompany', 'capexReady', 'importedCount');
         $this->form->resetForm();
         $this->resetOwnerCreator();
-        $this->reset(['projectIdea', 'pdaDocument', 'handoverCertificate']);
-        $this->resetValidation(['projectIdea', 'pdaDocument', 'handoverCertificate']);
+        $this->reset(['projectIdea', 'pdaDocument', 'handoverCertificate', 'capexFile']);
+        $this->resetValidation(['projectIdea', 'pdaDocument', 'handoverCertificate', 'capexFile']);
         $this->dispatch('close-modal', 'create-project');
     }
 
@@ -93,9 +98,10 @@ class Create extends Component
         );
 
         $this->dispatch('close-modal', 'create-project');
+        $this->reset('capexYear', 'capexRate', 'capexCompany', 'capexReady', 'importedCount');
         $this->form->resetForm();
         $this->resetOwnerCreator();
-        $this->reset(['projectIdea', 'pdaDocument', 'handoverCertificate']);
+        $this->reset(['projectIdea', 'pdaDocument', 'handoverCertificate', 'capexFile']);
     }
 
     private function validatePdaDocument(): void

@@ -180,7 +180,7 @@ final class SapDataImporter
                 ->whereRaw('TRIM(sap_order) = ?', [trim((string) $project->sap_order)])
                 ->delete();
             foreach ($rows as $row) {
-                Data::create($row);
+                Data::create([...$row, 'currency_sources' => ['real_value' => 'USD']]);
             }
             $project->update(['data_uploaded' => true]);
 

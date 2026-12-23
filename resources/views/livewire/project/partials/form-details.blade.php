@@ -58,7 +58,7 @@
                                         class="block w-full rounded-lg border-gray-300 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
                                         placeholder="{{ __('Examples: 1, 5a, 100b') }}">
 
-                                    <p class="mt-1 text-xs text-gray-500">{{ __('Must be unique within the selected plant.') }}</p>
+                                    <p class="mt-1 text-xs text-gray-500">{{ __('Order must be unique per plant and year.') }}</p>
 
                                     @error('form.order')
                                         <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>

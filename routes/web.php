@@ -76,6 +76,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/templates', TemplateLibrary::class)
         ->name('templates');
 
+    Route::get('/config', \App\Livewire\Project\CapexRates::class)->name('capex.config');
+
     Route::get('/tools', ExcelFilter::class)
         ->name('tools');
 

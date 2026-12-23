@@ -8,6 +8,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Filters\SelectFilter;
 
 class UsersTable
 {
@@ -17,6 +18,11 @@ class UsersTable
             ->columns([
                 TextColumn::make('name')->label(__('Name'))
                     ->searchable(),
+
+                TextColumn::make('country.country_name')->label('Pais')->sortable()->searchable(),
+                TextColumn::make('primaryCompany.company_name')->label('Planta principal')->sortable()->searchable(),
+                TextColumn::make('companies.company_name')->label('Plantas asociadas')->badge()->separator(','),
+                TextColumn::make('jobTitle.name')->label('Cargo')->sortable()->searchable(),
 
                 TextColumn::make('roles.name')
                     ->extraCellAttributes(['data-mobile-secondary' => 'true'])
@@ -66,7 +72,9 @@ class UsersTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('country')->label('Pais')->relationship('country', 'country_name'),
+                SelectFilter::make('companies')->label('Plantas asociadas')->relationship('companies', 'company_name'),
+                SelectFilter::make('jobTitle')->label('Cargo')->relationship('jobTitle', 'name'),
             ])
             ->recordActions([
                 EditAction::make()->button()->outlined()->labeledFrom('md'),

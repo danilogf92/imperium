@@ -221,7 +221,7 @@ class ProjectCreateValidation
 
             'order.max' => __('The project order may not be greater than 20 characters.'),
 
-            'order.unique' => __('This project order is already in use for the selected plant.'),
+            'order.unique' => __('This order is already in use for this plant and year.'),
 
             /*
              * PDA

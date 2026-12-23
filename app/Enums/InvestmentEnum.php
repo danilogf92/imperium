@@ -13,6 +13,8 @@ enum InvestmentEnum: string implements \Filament\Support\Contracts\HasLabel
     case Maintenance = 'Maintenance';
     case CapacityIncrease = 'Capacity Increase';
     case Regulatory = 'Regulatory';
+    case Sustainability = 'Sustainability';
+    case SpecialProject = 'Special Project';
 
     public function getLabel(): string
     {

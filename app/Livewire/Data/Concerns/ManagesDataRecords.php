@@ -128,6 +128,7 @@ trait ManagesDataRecords
             Data::query()->create([
                 'project_id' => $this->project->id,
                 ...$validated['editData'],
+                'currency_sources' => array_fill_keys(array_keys(\App\Support\Data\DataTableDefinition::DOLLAR_TO_EURO_COLUMNS), 'USD'),
             ]);
 
             $this->project->update([
@@ -170,9 +171,16 @@ trait ManagesDataRecords
             DataUpdateValidation::attributes()
         );
 
-        $data->update(
-            $validated['editData']
-        );
+        $values = $validated['editData'];
+        $sources = $data->currency_sources ?? [];
+        foreach (\App\Support\Data\DataTableDefinition::DOLLAR_TO_EURO_COLUMNS as $usd => $eur) {
+            if ((float) ($values[$usd] ?? 0) === (float) $data->$usd) {
+                unset($values[$eur]);
+            } else {
+                $sources[$usd] = 'USD';
+            }
+        }
+        $data->update([...$values, 'currency_sources' => $sources]);
 
         $this->closeEditModal();
 

@@ -45,6 +45,10 @@
     @endphp
 
     @if ($active)
+        <x-action-message on="project-delete-success" role="status"
+            class="fixed right-4 top-4 z-50 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 font-semibold text-emerald-900 shadow-sm">
+            {{ __('Project deleted successfully.') }}
+        </x-action-message>
         <div class="unified-table-shell relative">
             @include('livewire.project.partials.table-styles')
             @include('livewire.project.partials.table-toolbar')
