@@ -47,7 +47,7 @@
             'icon' => 'executed',
         ],
         [
-            'label' => __('Booked'),
+            'label' => __('Real (SAP)'),
             'value' => $formatMoney($realValue),
             'accent' => 'bg-violet-500',
             'text' => 'text-violet-600',

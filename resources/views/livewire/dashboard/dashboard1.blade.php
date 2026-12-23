@@ -149,7 +149,7 @@
                     'accent' => 'bg-blue-500',
                 ],
                 [
-                    'label' => __('Booked'),
+                    'label' => __('Assigned'),
                     'value' => \App\Support\MoneyValueFormatter::thousands($booked, $currencySymbol),
                     'accent' => 'bg-amber-500',
                 ],
@@ -178,7 +178,7 @@
                                 'text-indigo-600' => $metric['label'] === 'Projects',
                                 'text-cyan-600' => $metric['label'] === 'With financial data',
                                 'text-blue-600' => $metric['label'] === 'Budgeted',
-                                'text-amber-600' => $metric['label'] === 'Booked',
+                                'text-amber-600' => $metric['label'] === __('Assigned'),
                                 'text-emerald-600' => $metric['label'] === 'Executed',
                                 'text-violet-600' => $metric['label'] === 'Real (SAP)',
                             ])>
@@ -200,7 +200,7 @@
                                                 d="M16.5 7.5V6a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-1.5m-9-9h9A1.5 1.5 0 0 1 21 9v6a1.5 1.5 0 0 1-1.5 1.5h-9a3 3 0 0 1 0-6Zm6 4.5h.008v.008H16.5V12Z" />
                                         @break
 
-                                        @case('Booked')
+                                        @case(__('Assigned'))
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M9 5.25H6.75A2.25 2.25 0 0 0 4.5 7.5v11.25A2.25 2.25 0 0 0 6.75 21h10.5a2.25 2.25 0 0 0 2.25-2.25V7.5a2.25 2.25 0 0 0-2.25-2.25H15M9 5.25A3 3 0 0 1 12 3a3 3 0 0 1 3 2.25M9 5.25V7.5h6V5.25m-6 7.5 2.25 2.25L15 10.5" />
                                         @break

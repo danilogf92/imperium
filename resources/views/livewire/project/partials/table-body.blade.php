@@ -14,15 +14,16 @@
             ])>
 
             {{-- ID --}}
-            <th scope="row" class="whitespace-nowrap px-2 py-2 font-medium text-gray-900">
+            <th scope="row" class="text-gray-900 whitespace-nowrap px-2 py-2 font-medium">
                 {{ $project->id }}
             </th>
 
             {{-- Nombre --}}
-            <td class="whitespace-nowrap px-2 py-2 font-bold text-gray-900">
+            <td class="text-gray-900 whitespace-nowrap px-2 py-2 font-bold">
                 @if ($project->imported_from_excel)
                     <div class="mb-1">
-                        <span class="inline-flex rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-900">
+                        <span
+                            class="bg-emerald-50 text-emerald-900 inline-flex rounded-full px-2 py-1 text-xs font-semibold">
                             {{ __('Imported from Excel') }}
                         </span>
                         @if ($project->excel_import_id)
@@ -59,7 +60,7 @@
 
                     @if ($project->has_orders)
                         <a href="{{ route('projects.orders', ['project' => $project->slug]) }}" wire:navigate
-                            class="font-semibold text-blue-600 hover:text-blue-500 hover:underline">
+                            class="text-blue-600 font-semibold hover:text-blue-500 hover:underline">
                             {{ __('Orders') }}
                         </a>
 
@@ -93,7 +94,8 @@
                                 wire:click="$dispatch('open-project-document-manager', { projectId: {{ $project->id }} })"
                                 data-no-global-loading type="button"
                                 class="inline-flex h-8 w-8 items-center justify-center rounded-md text-white shadow-sm transition hover:-translate-y-px hover:shadow-md hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 active:translate-y-0"
-                                style="background-color: #16a34a" title="{{ __('Manage document') }}" aria-label="{{ __('Manage document') }}">
+                                style="background-color: #16a34a" title="{{ __('Manage document') }}"
+                                aria-label="{{ __('Manage document') }}">
 
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="1.8">
@@ -107,7 +109,8 @@
                                 wire:click="$dispatch('open-project-document-manager', { projectId: {{ $project->id }} })"
                                 type="button" data-no-global-loading
                                 class="inline-flex h-8 w-8 items-center justify-center rounded-md text-white shadow-sm transition hover:-translate-y-px hover:shadow-md hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 active:translate-y-0"
-                                style="background-color: #eab308" title="{{ __('Upload document') }}" aria-label="{{ __('Upload document') }}">
+                                style="background-color: #eab308" title="{{ __('Upload document') }}"
+                                aria-label="{{ __('Upload document') }}">
 
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="1.8">
@@ -171,7 +174,7 @@
 
                     </button>
                 @else
-                    <span class="text-sm text-slate-500">
+                    <span class="text-slate-500 text-sm">
                         {{ filled($project->handover_certificate_path) ? __('Uploaded') : '—' }}
                     </span>
                 @endif
@@ -233,7 +236,7 @@
             </td>
 
             {{-- Order --}}
-            <td class="whitespace-nowrap px-2 py-2 font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 font-semibold">
                 {{ $project->order ?? '—' }}
             </td>
 
@@ -308,22 +311,22 @@
             {{-- ====================================================== --}}
 
             {{-- Budgeted Euros --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->budgeted_euros ?? 0), '€ ') }}
             </td>
 
             {{-- Real Euros --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->real_euros ?? 0), '€ ') }}
             </td>
 
             {{-- Executed Euros --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->executed_euros ?? 0), '€ ') }}
             </td>
 
-            {{-- Booked Euros --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            {{-- Assigned Euros --}}
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->booked_euros ?? 0), '€ ') }}
             </td>
 
@@ -332,22 +335,22 @@
             {{-- ====================================================== --}}
 
             {{-- Budgeted Dollars --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->budgeted_dollars ?? 0), '$ ') }}
             </td>
 
             {{-- Real Dollars --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->real_dollars ?? 0), '$ ') }}
             </td>
 
             {{-- Executed Dollars --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->executed_dollars ?? 0), '$ ') }}
             </td>
 
-            {{-- Booked Dollars --}}
-            <td class="whitespace-nowrap px-2 py-2 text-right font-semibold text-slate-700">
+            {{-- Assigned Dollars --}}
+            <td class="text-slate-700 whitespace-nowrap px-2 py-2 text-right font-semibold">
                 {{ \App\Support\MoneyValueFormatter::compact((float) ($project->booked ?? 0), '$ ') }}
             </td>
 
@@ -401,7 +404,7 @@
 
             <td colspan="{{ $columnCount }}" class="px-6 py-12 text-center">
 
-                <div class="flex flex-col items-center justify-center text-gray-500">
+                <div class="text-gray-500 flex flex-col items-center justify-center">
 
                     <svg xmlns="http://www.w3.org/2000/svg" class="mb-3 h-10 w-10" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">

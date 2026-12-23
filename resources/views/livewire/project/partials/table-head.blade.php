@@ -1,4 +1,4 @@
-<thead class="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-700">
+<thead class="bg-gray-50 border-gray-200 text-gray-700 border-b text-xs uppercase">
     <tr>
 
         {{-- ID --}}
@@ -231,7 +231,7 @@
         </th>
         <th wire:click="setSortBy('booked_euros')" scope="col"
             class="cursor-pointer whitespace-nowrap px-2 py-2 text-right hover:bg-gray-200">
-            {{ __('Booked Euros') }}
+            {{ __('Assigned Euros') }}
         </th>
         <th wire:click="setSortBy('budgeted_dollars')" scope="col"
             class="cursor-pointer whitespace-nowrap px-2 py-2 text-right hover:bg-gray-200">
@@ -249,7 +249,7 @@
         </th>
         <th wire:click="setSortBy('booked')" scope="col"
             class="cursor-pointer whitespace-nowrap px-2 py-2 text-right hover:bg-gray-200">
-            {{ __('Booked Dollars') }}
+            {{ __('Assigned Dollars') }}
         </th>
 
         <th scope="col" class="whitespace-nowrap px-2 py-2 text-center">

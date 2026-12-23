@@ -39,7 +39,7 @@ final class DashboardInsightChartService
 
         foreach ([
             ['Budgeted', (float) $statistics['budgeted'], '#2563eb'],
-            ['Booked', (float) $statistics['booked'], '#f59e0b'],
+            ['Assigned', (float) $statistics['booked'], '#f59e0b'],
             ['Executed', (float) $statistics['executed'], '#ef4444'],
             ['Real value', (float) $statistics['realValue'], '#16a34a'],
         ] as [$label, $value, $color]) {

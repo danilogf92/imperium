@@ -27,7 +27,7 @@ class ProjectDataTemplateGenerator
         'unit price',
         'global price',
         'real',
-        'booked',
+        'assigned',
         'percentage',
         'executed dollars',
         'executed euros',
@@ -246,7 +246,7 @@ class ProjectDataTemplateGenerator
             ],
             [
                 null, 'IT', 'Imported', 'Network', 'Industrial network switches',
-                'Technology', 'Asset', 'Booked', 'unit', 6, 950, 5700,
+                'Technology', 'Asset', 'Assigned', 'unit', 6, 950, 5700,
                 5700, 5700, 100, 5700, 0, 'Test Network Vendor', 'NET-004',
                 'PO-TEST-004', 'IN-004', 'Completed sample item',
             ],

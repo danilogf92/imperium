@@ -51,6 +51,7 @@ class ProjectDataExcelImporter
         'real' => 'real_value',
         'real value' => 'real_value',
         'real $' => 'real_value',
+        'real dollars' => 'real_value',
         'real value $' => 'real_value',
 
         'real €' => 'real_value_euros',
@@ -84,7 +85,13 @@ class ProjectDataExcelImporter
 
         'booked' => 'booked',
         'booked $' => 'booked',
+        'booked dollars' => 'booked',
+        'assigned' => 'booked',
+        'assigned $' => 'booked',
+        'assigned dollars' => 'booked',
 
+        'assigned €' => 'booked_euros',
+        'assigned euros' => 'booked_euros',
         'booked €' => 'booked_euros',
         'booked euros' => 'booked_euros',
     ];
@@ -169,8 +176,10 @@ class ProjectDataExcelImporter
             ]);
         }
 
+        $aliases = $this->translatedHeaders();
         $headers = collect(array_shift($rows))
-            ->map(fn($header): string => $this->normalizeHeader($header))
+            ->map(fn ($header): string => $this->normalizeHeader($header))
+            ->map(fn ($header): string => $aliases[$header] ?? $header)
             ->all();
 
         $headerIndexes = [];
@@ -189,6 +198,22 @@ class ProjectDataExcelImporter
             ]);
         }
 
+        // Compare assigned aliases left to right so errors identify the conflicting cell.
+        $columns = [];
+        foreach ($headers as $index => $header) {
+            $field = self::HEADER_MAP[$header] ?? null;
+            if (in_array($field, ['booked', 'booked_euros'], true)) {
+                $columns[$index] = $field;
+            }
+        }
+
+        // Keep the original mapping precedence for all other fields.
+        foreach (self::HEADER_MAP as $header => $field) {
+            if (isset($headerIndexes[$header])) {
+                $columns[$headerIndexes[$header]] = $field;
+            }
+        }
+
         $records = [];
         $errors = [];
 
@@ -201,12 +226,9 @@ class ProjectDataExcelImporter
 
             $record = $this->emptyRecord();
 
-            foreach (self::HEADER_MAP as $header => $field) {
-                if (! array_key_exists($header, $headerIndexes)) {
-                    continue;
-                }
-
-                $columnIndex = $headerIndexes[$header];
+            $assigned = [];
+            foreach ($columns as $columnIndex => $field) {
+                $header = $headers[$columnIndex];
                 $value = $row[$columnIndex] ?? null;
 
                 if (in_array($field, self::NUMERIC_FIELDS, true)) {
@@ -216,9 +238,22 @@ class ProjectDataExcelImporter
                         continue;
                     }
 
-                    $record[$field] = filled($value)
-                        ? round((float) $value, 2)
-                        : 0;
+                    $amount = round((float) $value, 2);
+                    if (in_array($field, ['booked', 'booked_euros'], true)) {
+                        if (blank($value)) {
+                            continue;
+                        }
+
+                        if (isset($assigned[$field]) && $assigned[$field] !== $amount) {
+                            $errors[] = __('Row :row, column :column. Assigned amounts conflict.', [
+                                'row' => $excelRow, 'column' => $this->columnLetter($columnIndex),
+                            ]);
+                            continue;
+                        }
+                        $assigned[$field] = $amount;
+                    }
+
+                    $record[$field] = $amount;
 
                     continue;
                 }
@@ -378,6 +413,29 @@ class ProjectDataExcelImporter
         }
 
         return $missing;
+    }
+
+    private function translatedHeaders(): array
+    {
+        $aliases = [
+            'contabilizado $' => 'booked $', 'contabilizado €' => 'booked €',
+            'contabilizado en dólares' => 'booked dollars', 'contabilizado en euros' => 'booked euros',
+            'contabilizzato $' => 'booked $', 'contabilizzato €' => 'booked €',
+            'contabilizzato in dollari' => 'booked dollars', 'contabilizzato in euro' => 'booked euros',
+        ];
+        $labels = [
+            'Area', 'Description', 'Qty', 'Unit price', 'Budgeted $', 'Budgeted €',
+            'Assigned $', 'Assigned €', 'Assigned Dollars', 'Assigned Euros',
+            'Real $', 'Real €', 'Real Dollars', 'Real Euros',
+            'Executed $', 'Executed €', 'Executed Dollars', 'Executed Euros',
+        ];
+        foreach (['es', 'it'] as $locale) {
+            foreach ($labels as $label) {
+                $aliases[$this->normalizeHeader(__($label, [], $locale))] = $this->normalizeHeader($label);
+            }
+        }
+
+        return $aliases;
     }
 
     private function normalizeHeader(mixed $header): string

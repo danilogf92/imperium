@@ -30,7 +30,7 @@ final class DashboardOperationalChartService
             ),
             'bookedBySupplierChart' => $this->chart(
                 $statistics['bookedBySupplier'],
-                'Booked value by supplier',
+                'Assigned value by supplier',
                 true,
                 $currency
             ),

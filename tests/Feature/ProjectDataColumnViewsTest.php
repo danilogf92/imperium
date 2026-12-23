@@ -22,7 +22,11 @@ class ProjectDataColumnViewsTest extends TestCase
         $user = User::where('email', 'test@example.com')->sole();
         $first = $this->project($user, 'DATA-VIEW-1');
         $second = $this->project($user, 'DATA-VIEW-2');
-        $columns = ['area', 'description', 'supplier', 'actions'];
+        $columns = ['area', 'description', 'booked', 'booked_euros', 'supplier', 'actions'];
+        $defaults = array_values(array_intersect(
+            array_keys(DataTableDefinition::COLUMN_OPTIONS),
+            DataTableDefinition::DEFAULT_COLUMNS
+        ));
 
         $component = Livewire::actingAs($user)->test(DataTable::class, ['project' => $first])
             ->set('visibleColumns', $columns)
@@ -34,7 +38,7 @@ class ProjectDataColumnViewsTest extends TestCase
 
         $component->call('resetColumns')
             ->assertSet('selectedColumnView', '')
-            ->assertSet('visibleColumns', DataTableDefinition::DEFAULT_COLUMNS)
+            ->assertSet('visibleColumns', $defaults)
             ->set('selectedColumnView', $viewId)
             ->assertSet('visibleColumns', $columns);
 
@@ -49,7 +53,7 @@ class ProjectDataColumnViewsTest extends TestCase
             ->assertDontSee('Supplier export')
             ->set('selectedColumnView', $viewId)
             ->assertSet('selectedColumnView', '')
-            ->assertSet('visibleColumns', DataTableDefinition::DEFAULT_COLUMNS);
+            ->assertSet('visibleColumns', $defaults);
 
         $this->assertCount(1, UserPreference::where('user_id', $user->id)
             ->where('key', 'projects.data.column_views.v1.'.$first->id)->sole()->value);

@@ -12,7 +12,7 @@ final class TaskTableDefinition
         'qty' => 'Qty',
         'real_value' => 'Real value $',
         'global_price' => 'Global price $',
-        'booked' => 'Booked $',
+        'booked' => 'Assigned $',
         'percentage' => 'Percentage',
         'supplier' => 'Supplier',
         'order_no' => 'Order no.',

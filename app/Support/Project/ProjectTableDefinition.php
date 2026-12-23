@@ -27,7 +27,7 @@ final class ProjectTableDefinition
         'budgeted_euros' => 'Budgeted Euros',
         'real_euros' => 'Real Euros',
         'executed_euros' => 'Executed Euros',
-        'booked_euros' => 'Booked Euros',
+        'booked_euros' => 'Assigned Euros',
 
         /*
          * Exchange rate
@@ -40,7 +40,7 @@ final class ProjectTableDefinition
         'budgeted_dollars' => 'Budgeted Dollars',
         'real_dollars' => 'Real Dollars',
         'executed_dollars' => 'Executed Dollars',
-        'booked' => 'Booked Dollars',
+        'booked' => 'Assigned Dollars',
 
         /*
          * Project information

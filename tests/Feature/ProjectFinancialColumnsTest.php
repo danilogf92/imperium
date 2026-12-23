@@ -39,6 +39,8 @@ class ProjectFinancialColumnsTest extends TestCase
         ]);
         Data::create([
             'project_id' => $project->id,
+            'real_value' => 98,
+            'real_value_euros' => 49,
             'executed_euros' => 123,
             'booked_euros' => 234,
             'executed_dollars' => 345,
@@ -54,10 +56,12 @@ class ProjectFinancialColumnsTest extends TestCase
         $this->assertSame($headers->length, $cells->length);
 
         foreach ([
+            'real_euros' => ['Real Euros', 49, '€ '],
+            'real_dollars' => ['Real Dollars', 98, '$ '],
             'executed_euros' => ['Executed Euros', 123, '€ '],
-            'booked_euros' => ['Booked Euros', 234, '€ '],
+            'booked_euros' => ['Assigned Euros', 234, '€ '],
             'executed_dollars' => ['Executed Dollars', 345, '$ '],
-            'booked' => ['Booked Dollars', 456, '$ '],
+            'booked' => ['Assigned Dollars', 456, '$ '],
         ] as $column => [$label, $amount, $symbol]) {
             $index = null;
             foreach ($headers as $position => $header) {
@@ -81,6 +85,8 @@ class ProjectFinancialColumnsTest extends TestCase
             'booked_euros' => 234,
             'executed_dollars' => 345,
             'booked' => 456,
+            'real_euros' => 49,
+            'real_dollars' => 98,
             'project_ideas' => 'Yes',
         ]);
 
@@ -104,6 +110,7 @@ class ProjectFinancialColumnsTest extends TestCase
             'sortBy' => 'executed_euros',
             'sortDir' => 'DESC',
         ]);
+        $this->assertStringContainsString('projects.xlsx', $response->headers->get('Content-Disposition'));
         $path = $response->getFile()->getPathname();
         try {
             $workbook = IOFactory::load($path);

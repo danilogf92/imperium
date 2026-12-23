@@ -25,7 +25,7 @@ class ProjectDataExport
         'real_value' => 'Real $', 'real_value_euros' => 'Real €',
         'percentage' => 'Percentage',
         'executed_dollars' => 'Executed $', 'executed_euros' => 'Executed €',
-        'booked' => 'Booked $', 'booked_euros' => 'Booked €', 'supplier' => 'Supplier',
+        'booked' => 'Assigned $', 'booked_euros' => 'Assigned €', 'supplier' => 'Supplier',
         'code' => 'Code', 'order_no' => 'Order no.', 'order_year' => 'Order year', 'input_num' => 'Input no.',
         'observations' => 'Observations',
     ];

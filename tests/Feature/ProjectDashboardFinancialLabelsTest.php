@@ -34,11 +34,11 @@ class ProjectDashboardFinancialLabelsTest extends TestCase
             'forecast_start_date' => '2026-01-01',
             'forecast_end_date' => '2027-12-31',
         ]);
-        foreach ([[80, 30], [10, 20]] as [$assigned, $sap]) {
+        foreach ([[80000, 30000], [10000, 20000]] as [$assigned, $sap]) {
             Data::create([
                 'project_id' => $project->id,
                 'area' => 'Security',
-                'global_price_euros' => 100,
+                'global_price_euros' => 100000,
                 'booked_euros' => $assigned,
                 'real_value_euros' => $sap,
             ]);
@@ -56,7 +56,7 @@ class ProjectDashboardFinancialLabelsTest extends TestCase
             $xpath = new \DOMXPath($document);
             $card = $xpath->query('//article[.//p[normalize-space(.)="Committed"]]')->item(0);
             $this->assertNotNull($card);
-            $this->assertStringContainsString($symbol.' '.number_format(40 * $rate, 2), $card->textContent);
+            $this->assertStringContainsString($symbol.' '.(40 * $rate).' K', $card->textContent);
 
             $response = (new ProjectDetailDashboardExport)->download($project, 'area', $valueColumn, $currency, $rate);
             $path = $response->getFile()->getPathname();
@@ -66,16 +66,16 @@ class ProjectDashboardFinancialLabelsTest extends TestCase
                 $this->assertSame('Assigned', $summary->getCell('D7')->getValue());
                 $this->assertSame('Booked (Real SAP)', $summary->getCell('D8')->getValue());
                 $this->assertSame('Committed', $summary->getCell('D9')->getValue());
-                $this->assertEquals(90 * $rate, $summary->getCell('E7')->getValue());
-                $this->assertEquals(50 * $rate, $summary->getCell('E8')->getValue());
-                $this->assertEquals(40 * $rate, $summary->getCell('E9')->getValue());
+                $this->assertEquals(90000 * $rate, $summary->getCell('E7')->getValue());
+                $this->assertEquals(50000 * $rate, $summary->getCell('E8')->getValue());
+                $this->assertEquals(40000 * $rate, $summary->getCell('E9')->getValue());
                 $this->assertSame($groupLabel.' ('.$symbol.')', $workbook->getSheetByName('Grouping')->getCell('B1')->getValue());
                 $detail = $workbook->getSheetByName('Project Data');
                 $this->assertSame('Assigned', $detail->getCell('L1')->getValue());
                 $this->assertSame('Booked (Real SAP)', $detail->getCell('M1')->getValue());
                 $this->assertSame('Committed', $detail->getCell('N1')->getValue());
-                $this->assertEquals(50 * $rate, $detail->getCell('N2')->getValue());
-                $this->assertEquals(-10 * $rate, $detail->getCell('N3')->getValue());
+                $this->assertEquals(50000 * $rate, $detail->getCell('N2')->getValue());
+                $this->assertEquals(-10000 * $rate, $detail->getCell('N3')->getValue());
                 $this->assertSame('A1:N3', $detail->getAutoFilter()->getRange());
                 $workbook->disconnectWorksheets();
             } finally {

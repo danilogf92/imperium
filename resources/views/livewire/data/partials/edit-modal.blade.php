@@ -88,11 +88,11 @@
                                         ['global_price', 'global_price_euros', 'Budgeted'],
                                         ['real_value', 'real_value_euros', 'Real'],
                                         ['executed_dollars', 'executed_euros', 'Executed'],
-                                        ['booked', 'booked_euros', 'Booked'],
+                                        ['booked', 'booked_euros', 'Assigned'],
                                     ] as [$dollarColumn, $euroColumn, $financialLabel])
                                         <label class="block min-w-0">
                                             <span class="mb-1.5 block text-sm font-semibold text-slate-700">
-                                                {{ $financialLabel }} <span class="text-emerald-700">$</span>
+                                                {{ __($financialLabel) }} <span class="text-emerald-700">$</span>
                                             </span>
                                             <input wire:model.blur="editData.{{ $dollarColumn }}" data-no-global-loading
                                                 type="number" step="0.01" inputmode="decimal"
@@ -103,7 +103,7 @@
                                         </label>
                                         <label class="block min-w-0">
                                             <span class="mb-1.5 flex items-center justify-between gap-2 text-sm font-semibold text-slate-700">
-                                                <span>{{ $financialLabel }} <span class="text-blue-700">€</span></span>
+                                                <span>{{ __($financialLabel) }} <span class="text-blue-700">€</span></span>
                                                 <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-700">
                                                     {{ __('Auto-calculated') }}
                                                 </span>
